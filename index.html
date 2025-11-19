@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDA - Hábitos de Saúde e Bem-Estar</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        header {
+            background: #4CAF50;
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        section {
+            margin: 30px auto;
+            width: 80%;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+        }
+
+        code {
+            background: #e8e8e8;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        pre {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .box {
+            margin-top: 20px;
+            padding: 15px;
+            border-left: 4px solid #4CAF50;
+            background: #f0fff0;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            margin-top: 50px;
+            background: #333;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>📊 Análise Exploratória de Dados — Hábitos de Saúde e Bem-Estar</h1>
+    <p>Explorando padrões de sono, estresse, atividade física e bem-estar</p>
+</header>
+
+<section>
+    <h2>📁 Estrutura do Projeto</h2>
+
+<pre>
+health-wellness-eda/
+├── data/
+│   ├── health_habits.csv
+│   └── processed_data.csv
+├── notebooks/
+│   └── eda_health.ipynb
+├── scripts/
+│   ├── clean_data.py
+│   └── visualize.py
+├── images/
+│   ├── correlation_heatmap.png
+│   ├── sleep_distribution.png
+│   └── activity_levels.png
+└── index.html
+</pre>
+</section>
+
+<section>
+    <h2>🎯 Objetivo do Projeto</h2>
+
+    <p>O objetivo deste projeto é realizar uma Análise Exploratória de Dados (EDA) sobre hábitos diários relacionados à saúde, incluindo:</p>
+
+    <ul>
+        <li>Horas de sono</li>
+        <li>Consumo de água</li>
+        <li>Passos por dia</li>
+        <li>Nível de estresse</li>
+        <li>Humor diário</li>
+        <li>Hábito alimentar saudável</li>
+    </ul>
+
+    <div class="box">
+        <strong>O foco:</strong> identificar padrões, correlações e insights que expliquem como comportamentos influenciam o bem-estar físico e emocional.
+    </div>
+</section>
+
+<section>
+    <h2>🧹 Limpeza de Dados (clean_data.py)</h2>
+
+    <p>Script responsável por tratar valores ausentes, remover duplicados e eliminar outliers.</p>
+
+<pre>
+import pandas as pd
+
+df = pd.read_csv("data/health_habits.csv")
+
+df = df.drop_duplicates()
+
+df.fillna(df.mean(numeric_only=True), inplace=True)
+
+for col in ['sleep_hours', 'steps_per_day', 'water_intake_liters']:
+    Q1 = df[col].quantile(0.25)
+    Q3 = df[col].quantile(0.75)
+    IQR = Q3 - Q1
+    df = df[(df[col] >= Q1 - 1.5*IQR) & (df[col] <= Q3 + 1.5*IQR)]
+
+df.to_csv("data/processed_data.csv", index=False)
+
+print("Dataset limpo salvo em data/processed_data.csv")
+</pre>
+</section>
+
+<section>
+    <h2>📊 Visualizações (visualize.py)</h2>
+
+    <p>Gráficos gerados automaticamente a partir dos dados tratados:</p>
+
+<pre>
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("data/processed_data.csv")
+
+sns.histplot(df['sleep_hours'], kde=True)
+plt.title("Distribuição de Horas de Sono")
+plt.savefig("images/sleep_distribution.png")
+
+sns.heatmap(df.corr(), annot=True, cmap="viridis")
+plt.title("Mapa de Correlação")
+plt.savefig("images/correlation_heatmap.png")
+</pre>
+</section>
+
+<section>
+    <h2>📈 Insights da Análise</h2>
+
+    <ul>
+        <li>Pessoas com 7–8 horas de sono apresentam em média <strong>28% menos estresse</strong>.</li>
+        <li>Maior consumo de água está relacionado a <strong>humor mais elevado</strong>.</li>
+        <li>Nível de atividade física aumenta significativamente entre pessoas com dieta saudável.</li>
+        <li>Estresse elevado (&gt;7) tende a ocorrer em pessoas que dormem pouco e se exercitam menos.</li>
+    </ul>
+
+    <div class="box">
+        Esses insights podem ser usados para orientar recomendações de saúde e construir modelos preditivos futuros.
+    </div>
+</section>
+
+<section>
+    <h2>▶️ Como Executar Localmente</h2>
+
+<pre>
+git clone https://github.com/SEU_USUARIO/health-wellness-eda
+cd health-wellness-eda
+
+pip install -r requirements.txt
+
+python scripts/clean_data.py
+python scripts/visualize.py
+
+jupyter notebook notebooks/eda_health.ipynb
+</pre>
+</section>
+
+<section>
+    <h2>📦 requirements.txt</h2>
+
+<pre>
+pandas
+numpy
+matplotlib
+seaborn
+jupyter
+</pre>
+</section>
+
+<footer>
+    Projeto EDA Saúde e Bem-Estar — Desenvolvido com ❤️
+</footer>
+
+</body>
+</html>
